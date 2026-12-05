@@ -1,334 +1,189 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jose Erasmo|Portfólio</title>
-    <meta name="description" content="Portfólio de Jose Erasmo, estudante de Ciência da Computação, focado em Cloud e DevOps.">
-    <link rel="stylesheet" href="style.css">
-    <script src="https://unpkg.com/lucide@latest"></script> 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Erasmo Barros — Desenvolvedor Backend, Fullstack &amp; Cloud</title>
+  <meta name="description" content="Portfólio de Erasmo Barros, graduando em Ciência da Computação na UFAPE com foco em desenvolvimento backend, fullstack, nuvem AWS, IA e Salesforce.">
+
+  <!-- Open Graph (pré-visualização ao compartilhar o link) -->
+  <meta property="og:title" content="Erasmo Barros — Portfólio de Desenvolvimento">
+  <meta property="og:description" content="Desenvolvimento backend, fullstack e nuvem para sistemas claros, escaláveis e bem estruturados.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+
+  <!-- Cor da barra do navegador no celular -->
+  <meta name="theme-color" content="#0B0F17" id="meta-theme-color">
+
+  <!-- Favicon SVG embutido (funciona imediatamente sem arquivo externo) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230B0F17'/%3E%3Cpath d='M9 10h14M9 16h10M9 22h14' stroke='%2306B6D4' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E">
+
+  <!-- Tipografia Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-   <div class="galaxy-bg">
-        <div class="stars"></div>
-        <div class="stars2"></div>
-        <div class="stars3"></div>
+  <!-- Link de acessibilidade para navegação por teclado -->
+  <a href="#conteudo-principal" class="skip-link" id="skip-link">Pular para o conteúdo</a>
+
+  <!-- Cabeçalho fixo -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" aria-label="Erasmo Barros - Início">
+        <span class="brand-marker" aria-hidden="true"></span>
+        <span>erasmobarros</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="#sobre" data-i18n="nav.sobre">Sobre</a>
+        <a href="#projetos" data-i18n="nav.projetos">Projetos</a>
+        <a href="#stack" data-i18n="nav.stack">Stack</a>
+        <a href="#contato" data-i18n="nav.contato">Contato</a>
+      </nav>
+
+      <div class="header-controls">
+        <!-- Seletor de idioma PT / EN -->
+        <div class="lang-switch" role="group" aria-label="Selecionar idioma">
+          <button type="button" class="lang-btn is-active" data-lang="pt" aria-pressed="true">PT</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <!-- Alternador de tema Claro / Escuro -->
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Alternar tema claro e escuro" title="Alternar tema">
+          <!-- Ícone de Sol (exibido no modo escuro) -->
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <!-- Ícone de Lua (exibido no modo claro) -->
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
     </div>
+  </header>
 
-    <nav class="navbar">
-        <div class="nav-content">
-            <a href="#" class="logo">JE<span>.</span></a>
-            <ul class="nav-links">
-                <li><a href="#sobre">Sobre Mim</a></li>
-                <li><a href="#habilidades">Habilidades</a></li>
-                <li><a href="#experiencia">Experiência</a></li>
-                <li><a href="#projetos">Projetos</a></li>
-                <li><a href="#contato">Contato</a></li>
-            </ul>
+  <main id="conteudo-principal">
+    <!-- HERO -->
+    <section id="inicio" class="hero">
+      <div class="container">
+        <div class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="hero-status">Aberto a oportunidades de estágio</span>
         </div>
-    </nav>
 
-    <header class="hero" id="inicio">
-        <div class="hero-container">
-            <div class="hero-content">
-                <h1 class="greeting">
-                    Olá, eu sou <span class="highlight typing-effect">Jose Erasmo</span><br>
-                    Desenvolvedor Fullstack
-                </h1>
-                
-                <p class="intro">
-                    Estudante de Ciência da Computação na UFAPE, com foco em desenvolvimento Full-Stack e computação em nuvem (AWS). Tenho experiência com C, Python, Java e JavaScript, buscando sempre arquitetar soluções escaláveis e de alta performance.
-                </p>
-                
-                <div class="cta-buttons">
-                    <a href="https://www.linkedin.com/in/jose-erasmo" target="_blank" class="btn-icon" aria-label="LinkedIn">
-                        <img src="https://cdn-icons-png.flaticon.com/512/91/91935.png" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.02c3.14-.35 6.5-1.4 6.5-7.a5.66 5.66 0 0 0-1.63-3.72A5.73 5.73 0 0 0 18 2.s-1.36-.43-4.5 2.1a15.76 15.76 0 0 0-5.3 0C5.36 1.57 4 2 4 2a5.73 5.73 0 0 0-.25 5.2A5.66 5.66 0 0 0 2 11c0 5.6 3.36 6.65 6.5 7a4.8 4.8 0 0 0-1 3.02v4"/><path d="M9 18c-3.14.35-4.5-1.5-4.5-1.5"/></svg>
-                    </a>
+        <h1 class="hero-name" id="hero-name">Erasmo Barros</h1>
+        <p class="hero-fullname" id="hero-fullname">José Erasmo do Nascimento Barros Filho</p>
 
-                    <a href="https://github.com/erasmobarros" target="_blank" class="btn-icon" aria-label="GitHub">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/c/c2/GitHub_Invertocat_Logo.svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.02c3.14-.35 6.5-1.4 6.5-7.a5.66 5.66 0 0 0-1.63-3.72A5.73 5.73 0 0 0 18 2.s-1.36-.43-4.5 2.1a15.76 15.76 0 0 0-5.3 0C5.36 1.57 4 2 4 2a5.73 5.73 0 0 0-.25 5.2A5.66 5.66 0 0 0 2 11c0 5.6 3.36 6.65 6.5 7a4.8 4.8 0 0 0-1 3.02v4"/><path d="M9 18c-3.14.35-4.5-1.5-4.5-1.5"/></svg>
-                    </a>
-                    
-                    <a href="https://drive.google.com/file/d/1-vbnV8Ic-2ULrR_9GAi0UMCf-N6R7YFN/view?usp=sharing" target="_blank" class="btn btn-primary">
-                        <i data-lucide="download"></i> Baixar Currículo
-                    </a>
-                </div>
-            </div>
+        <p class="hero-headline" id="hero-headline"></p>
+        <p class="hero-bio" id="hero-bio"></p>
 
-            <div class="hero-image">
-                <img src="Foto minha de Perfil Social preta.png" alt="Foto de Jose Erasmo">
-            </div>
-        </div>
-    </header>
+        <div class="hero-actions" id="hero-actions"></div>
+      </div>
+    </section>
 
+    <!-- SOBRE MIM -->
     <section id="sobre" class="section">
-        <div class="section-content">
-            <h2 class="section-title">Sobre Mim</h2>
-            <div class="about-text hidden">
-                <p>Sou estudante de Ciência da Computação movido pela paixão de resolver problemas complexos através do código. Acredito na tecnologia como ferramenta de transformação e melhoria contínua.</p>
-                <p>Atualmente, divido meus estudos entre o aprimoramento na engenharia de software clássica e a exploração de novas fronteiras em Cloud Computing e práticas de DevOps. Meu objetivo profissional é arquitetar e implementar infraestruturas resilientes e aplicações altamente escaláveis, agregando valor tanto em sistemas locais quanto na nuvem.</p>
-            </div>
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index" id="sobre-index">01 // SOBRE</span>
+          <h2 class="section-title" id="sobre-title">Sobre mim</h2>
         </div>
+
+        <div class="about-grid">
+          <div class="about-text" id="sobre-paragrafos"></div>
+
+          <aside class="telemetry-panel" aria-label="Resumo técnico">
+            <ul class="telemetry-list" id="sobre-fatos"></ul>
+          </aside>
+        </div>
+      </div>
     </section>
 
-    <section id="habilidades" class="section bg-light">
-        <div class="section-content">
-            <h2 class="section-title">Minhas Habilidades</h2>
-            <p class="section-subtitle">Tecnologias com as quais trabalho e as áreas que estou expandindo conhecimentos atualmente.</p>
-            
-            <div class="skills-grid">
-                <div class="skill-category hidden">
-                    <div class="skill-header">
-                        <i data-lucide="code-2"></i>
-                        <h3>Linguagens & Back-end</h3>
-                    </div>
-                    <div class="skill-items">
-                        <div class="skill-item"><i class="devicon-python-plain colored"></i><span>Python</span></div>
-                        <div class="skill-item"><i class="devicon-java-plain colored"></i><span>Java</span></div>
-                        <div class="skill-item"><i class="devicon-c-plain colored"></i><span>C</span></div>
-                        <div class="skill-item"><i class="devicon-csharp-plain colored"></i><span>C#</span></div>
-                    </div>
-                </div>
-                
-                <div class="skill-category hidden delay-1">
-                    <div class="skill-header">
-                        <i data-lucide="globe"></i>
-                        <h3>Front-end & Web</h3>
-                    </div>
-                    <div class="skill-items">
-                        <div class="skill-item"><i class="devicon-javascript-plain colored"></i><span>JavaScript</span></div>
-                        <div class="skill-item"><i class="devicon-html5-plain colored"></i><span>HTML5</span></div>
-                        <div class="skill-item"><i class="devicon-css3-plain colored"></i><span>CSS3</span></div>
-                    </div>
-                </div>
-
-                <div class="skill-category hidden delay-2">
-                    <div class="skill-header">
-                        <i data-lucide="cloud"></i>
-                        <h3>Nuvem & Ferramentas</h3>
-                    </div>
-                    <div class="skill-items">
-                        <div class="skill-item"><i><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original-wordmark.svg"></i><span>AWS</span></div>
-                        <div class="skill-item"><i class="devicon-git-plain colored"></i><span>Git</span></div>
-                        <div class="skill-item"><i class="devicon-github-original colored"></i><span>GitHub</span></div>
-                    </div>
-                </div>
-
-               <div class="skill-category hidden delay-3">
-                    <div class="skill-header">
-                        <i data-lucide="database"></i>
-                        <h3>Banco de Dados</h3>
-                    </div>
-                    <div class="skill-items">
-                        <div class="skill-item">
-                            <i class="devicon-sqlite-plain colored"></i>
-                            <span>SQLite</span>
-                        </div>
-                        <div class="skill-item">
-                            <i class="devicon-mysql-plain colored"></i>
-                            <span>MySQL</span>
-                        </div>
-                       <div class="skill-item">
-                            <i class="devicon-postgresql-plain colored"></i>
-                            <span>PostgreSQL</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="experiencia" class="section">
-        <div class="section-content">
-            <h2 class="section-title text-center">Experiência</h2>
-            <p class="section-subtitle">Minha trajetória acadêmica e profissional até o momento.</p>
-            
-            <div class="timeline">
-                <div class="timeline-item hidden">
-                    <div class="timeline-dot">
-                        <i data-lucide="graduation-cap"></i>
-                    </div>
-                    <div class="timeline-content">
-                        <span class="timeline-date">2025 - Presente</span>
-                        <h3>Bacharelado em Ciência da Computação</h3>
-                        <h4>Universidade Federal do Agreste de Pernambuco (UFAPE)</h4>
-                        <p>Atualmente no 2º período. Foco no desenvolvimento de uma base sólida em lógica de programação, algoritmos, estruturas de dados e engenharia de software clássica, aplicando conhecimentos em C, Python e Java.</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item hidden">
-                    <div class="timeline-dot">
-                        <i data-lucide="cloud"></i>
-                    </div>
-                    <div class="timeline-content">
-                        <span class="timeline-date">2025 - Presente</span>
-                        <h3>Formação em Cloud Computing & Infraestrutura</h3>
-                        <h4>Escola da Nuvem / AWS</h4>
-                        <p>Exploração prática da computação em nuvem utilizando Amazon Web Services (AWS). Foco em arquitetura de aplicações, escalabilidade e práticas iniciais de DevOps para criar infraestruturas resilientes.</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item hidden">
-                    <div class="timeline-dot">
-                        <i data-lucide="code-2"></i>
-                    </div>
-                    <div class="timeline-content">
-                        <span class="timeline-date">2025 - Presente</span>
-                        <h3>Desenvolvedor Full-Stack (Projetos Práticos)</h3>
-                        <h4>Projetos Acadêmicos e Pessoais</h4>
-                        <p>Criação de aplicações web de ponta a ponta. Desenvolvimento de back-ends robustos, integração com bancos de dados relacionais e APIs de Inteligência Artificial, aliados à construção de interfaces reativas no front-end.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
+    <!-- PROJETOS -->
     <section id="projetos" class="section">
-        <div class="section-content">
-            <h2 class="section-title">Projetos</h2>
-            
-            <div class="projects-grid">
-                <div class="project-card hidden">
-                    <div class="project-image">
-                        <img src="https://play-lh.googleusercontent.com/B5L--rMZjsKzPDyc2H-ANr7in2RUjeCUFrRLd8TFUk6t8NFYvV5uSNPTk2hvXLukdto" alt="Hub Educacional Inteligente (AI-Powered)">
-                    </div>
-                    <div class="project-info">
-                        <h3>Hub Educacional Inteligente (AI-Powered)</h3>
-                        <p> Plataforma Fullstack para organização e catalogação inteligente de recursos educacionais, com integração a IA generativa para análise automática de conteúdo pedagógico.</p>
-                        <div class="project-tags">
-                            <span>Python</span>
-                            <span>Html</span>
-                            <span>CSS Modules</span>
-                            <span>Google Generative AI (Gemini)</span>
-                            <span>SQLite</span>
-                        </div>
-                        <a href="https://github.com/erasmobarros/hub-educacional-ia" target="_blank" class="btn btn-outline">Ver no GitHub</a>
-                    </div>
-                </div>
-
-                <div class="project-card hidden delay-1">
-                    <div class="project-image">
-                        <img src="https://esr.rnp.br/wp-content/uploads/2024/03/close-up-de-maos-de-empresarios-apontando-para-o-celular-com-nuvem-poligonal-digital-em-fundo-desfocado-conceito-de-servidor-e-armazenamento-de-dados-scaled-1.jpg" alt="Sistema de Gestão de Estoque e Faturamento (Arquitetura de Microsserviços)">
-                    </div>
-                    <div class="project-info">
-                        <h3>Sistema de Gestão de Estoque e Faturamento (Arquitetura de Microsserviços)</h3>
-                        <p>Este projeto foi desenvolvido como parte de um teste técnico, com o objetivo de demonstrar a construção de um sistema distribuído baseado em microsserviços, contemplando controle de estoque e geração de notas fiscais.</p>
-                        <div class="project-tags">
-                            <span>C#</span>
-                            <span>ASP.NET Core 8.0</span>
-                            <span>Entity Framework Core</span>
-                            <span>SQLite</span>
-                            <span>Angular Material (UI/UX)</span>
-                        </div>
-                        <a href="https://github.com/erasmobarros/Korp_Teste_JoseErasmo" target="_blank" class="btn btn-outline">Ver no GitHub</a>
-                    </div>
-                </div>
-
-                <div class="project-card hidden delay-2">
-                    <div class="project-image">
-                        <img src="https://educ21.com.br/wp-content/uploads/2023/10/educacao-aprimorando-o-conceito-de-aprendizado-menina-aprendendo-por-ar-digital-permitindo-educacao-interativa-e-envolvente-tecnologia-de-ia-generativa.jpg" alt="EduPrompt - Plataforma Educativa com IA">
-                    </div>
-                    <div class="project-info">
-                        <h3>EduPrompt - Plataforma Educativa com IA</h3>
-                        <p>Este é o repositório do EduPrompt, um sistema desenvolvido para o Desafio Técnico de Estágio em IA e Engenharia de Prompt. A plataforma gera materiais educativos altamente personalizados com base no perfil do aluno utilizando a API do Google Gemini.</p>
-                        <div class="project-tags">
-                            <span>Python</span>
-                            <span>JavaScript</span>
-                            <span>HTML/CSS</span>
-                            <span>SQLite</span>
-                            <span>Integração</span>
-                        </div>
-                        <a href="https://github.com/erasmobarros/desafio-tecnico-ia_" target="_blank" class="btn btn-outline">Ver no GitHub</a>
-                    </div>
-                </div>
-            </div>
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index" id="projetos-index">02 // PROJETOS</span>
+          <h2 class="section-title" id="projetos-title">Projetos em destaque</h2>
         </div>
+
+        <!-- 6 projetos principais -->
+        <div class="featured-grid" id="featured-projects-grid"></div>
+
+        <!-- Demais projetos + projeto em andamento -->
+        <div class="subsection-header">
+          <h3 class="subsection-title" id="mais-projetos-title">Mais projetos</h3>
+        </div>
+        <div class="more-grid" id="more-projects-grid"></div>
+      </div>
     </section>
 
-   <section id="contato" class="section bg-light">
-        <div class="section-content text-center">
-            <h2 class="section-title">Contato</h2>
-            <p class="section-subtitle" style="margin-bottom: 3rem;">Entre em contato caso queira conversar sobre vagas, tecnologias ou projetos em parceria.</p>
-            
-            <div class="contact-container">
-                <a href="mailto:erasmobarros197@gmail.com" class="contact-card hidden">
-                    <div class="contact-icon">
-                        <i data-lucide="mail"></i>
-                    </div>
-                    <div class="contact-details text-left">
-                        <h4>Email</h4>
-                        <p>Envie um e-mail diretamente</p>
-                        <span class="highlight-text">erasmobarros197@gmail.com</span>
-                    </div>
-                </a>
-
-                <a href="https://www.linkedin.com/in/jose-erasmo" target="_blank" class="contact-card hidden delay-1">
-                    <div class="contact-icon">
-                        <i class="devicon-linkedin-plain"></i>
-                    </div>
-                    <div class="contact-details text-left">
-                        <h4>LinkedIn</h4>
-                        <p>Conecte-se profissionalmente</p>
-                        <span class="highlight-text">Meu Perfil</span>
-                    </div>
-                </a>
-
-                <a href="https://wa.me/5587981067712" target="_blank" class="contact-card hidden delay-2">
-                    <div class="contact-icon">
-                        <i data-lucide="message-circle"></i>
-                    </div>
-                    <div class="contact-details text-left">
-                        <h4>WhatsApp</h4>
-                        <p>Mande uma mensagem direta</p>
-                        <span class="highlight-text">+55 (87) 98106-7712</span>
-                    </div>
-                </a> 
-
-                <a href="https://github.com/erasmobarros" target="_blank" class="contact-card hidden delay-3">
-                    <div class="contact-icon">
-                        <i data-lucide="github"></i> 
-                    </div>
-                    <div class="contact-details text-left">
-                        <h4>GitHub</h4>
-                        <p>Acesse meu perfil no GitHub</p>
-                        <span class="highlight-text">Meu perfil</span>
-                    </div>
-                </a>
-            </div>
+    <!-- STACK TÉCNICA -->
+    <section id="stack" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index" id="stack-index">03 // STACK</span>
+          <h2 class="section-title" id="stack-title">Stack técnica</h2>
         </div>
+
+        <div class="stack-grid" id="stack-grid"></div>
+      </div>
     </section>
 
-    <footer class="footer">
-        <div class="footer-content">
-            <p>© 2026 Jose Erasmo Do Nascimento Barros Filho. Desenvolvido com HTML, CSS e JavaScript.</p>
-            <div class="social-links">
-                <a href="https://github.com/erasmobarros" target="_blank" aria-label="GitHub"><i data-lucide="github"></i></a>
-                <a href="https://linkedin.com/in/jose-erasmo" target="_blank" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
-            </div>
+    <!-- CONTATO -->
+    <section id="contato" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index" id="contato-index">04 // CONTATO</span>
+          <h2 class="section-title" id="contato-title">Contato</h2>
         </div>
-    </footer>
 
-    <script>
-        lucide.createIcons();
+        <div class="contact-grid">
+          <div class="contact-info">
+            <p class="contact-lead" id="contato-lead"></p>
 
-        // Máquina que observa quando os elementos aparecem na tela
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('show');
-                }
-            });
-        });
+            <div class="contact-channels" id="contact-channels"></div>
+          </div>
 
-        // Pega todos os elementos com a classe .hidden e manda observar
-        const hiddenElements = document.querySelectorAll('.hidden');
-        hiddenElements.forEach((el) => observer.observe(el));
-    </script>
-    <script src="script.js"></script>
+          <form class="contact-form" id="contact-form" novalidate>
+            <div class="form-group">
+              <label for="form-name" id="label-name">Nome</label>
+              <input type="text" id="form-name" name="name" required autocomplete="name">
+            </div>
 
+            <div class="form-group">
+              <label for="form-email" id="label-email">E-mail</label>
+              <input type="email" id="form-email" name="email" required autocomplete="email">
+            </div>
+
+            <div class="form-group">
+              <label for="form-message" id="label-message">Mensagem</label>
+              <textarea id="form-message" name="message" rows="4" required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="form-submit">Enviar mensagem</button>
+            <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p id="footer-text"></p>
+      <a href="#inicio" class="back-to-top" id="back-to-top">Topo ↑</a>
+    </div>
+  </footer>
+
+  <!-- Carrega primeiro os dados e depois a lógica da página -->
+  <script src="dados.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
